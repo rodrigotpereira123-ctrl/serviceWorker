@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e74c3c" />
+    <meta name="description" content="Pomodoro Timer instalável com histórico de sessões." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Pomodoro Timer</title>
+  </head>
+  <body>
+    <main class="app">
+      <h1>Pomodoro Timer</h1>
+
+      <section class="settings">
+        <h2>Configuração</h2>
+        <label>
+          Tempo de foco (min)
+          <input id="workMinutes" type="number" min="1" max="180" value="25" />
+        </label>
+        <label>
+          Tempo de descanso (min)
+          <input id="breakMinutes" type="number" min="1" max="60" value="5" />
+        </label>
+      </section>
+
+      <section class="timer">
+        <h2 id="modeLabel">Modo: Foco</h2>
+        <p id="timeLeft" class="time">25:00</p>
+        <div class="progress-wrap" aria-label="Progresso do temporizador">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div class="controls">
+          <button id="startPauseBtn">Iniciar</button>
+          <button id="resetBtn" class="secondary">Repor</button>
+        </div>
+      </section>
+
+      <section class="history">
+        <h2>Histórico de sessões concluídas</h2>
+        <p>Total concluídas: <strong id="totalSessions">0</strong></p>
+        <ul id="historyList"></ul>
+      </section>
+
+      <section class="network">
+        <h2>Teste de rede (fetch)</h2>
+        <button id="testFetchBtn" class="secondary">Fazer pedido de teste</button>
+        <pre id="fetchPayload">Sem dados ainda.</pre>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
